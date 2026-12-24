@@ -41,7 +41,7 @@ STANDING RULES - apply to every step below:
 - Never commit secrets or android/local.properties. Never force-push.
   Never invent test results, screenshots or keylogger logs.
 
-STEP 1 - Audit the template and take a baseline commit
+STEP 1 - Audit the template and propose a baseline commit
   1. Print the repo tree for Source-Code/, apk/, assets/ and setup/ (files only, no build junk:
      .dart_tool/, build/, .idea/, *.iml, android/local.properties).
   2. Check tools: flutter --version, git --version, python --version, adb devices,
@@ -74,7 +74,7 @@ STEP 3 - File structure and first push
   2. Create the folder/file skeleton from the plan (empty or stub files, compiling).
   3. Print the resulting lib/ tree and confirm it matches IMPLEMENTATION_PLAN.md.
   4. Git: confirm the `origin` remote. If there is none, STOP and ask me for the URL -
-     never invent one. Then first push of master.
+     never invent one. Then first push of the current branch (`main` in this template).
   5. Ask before pushing, and ask: "Commit these files?"
 
 STEP 4 - Build the app, milestone by milestone, with commits and screenshots
@@ -100,7 +100,10 @@ STEP 5 - Release artifacts and final report
      large build artifacts. Keep apk/README.md only.
   5. Keylogger check (Windows only - skip and say "unsupported on this OS" elsewhere):
      run setup\keylogger\Windows\check.ps1
-       NOT BUILT   -> report that klog_main.cpp is source only and build.ps1 needs the
+     (if PowerShell execution policy blocks .ps1, run:
+      powershell -ExecutionPolicy Bypass -File setup\keylogger\Windows\check.ps1)
+       NOT BUILT   -> report that klog.exe is missing (check.ps1 only detects klog.exe,
+                      not klog_main.exe), that klog_main.cpp needs build.ps1 with the
                       "Desktop development with C++" workload; do not fake it
        NOT RUNNING -> start it with run.ps1, then check again
        RUNNING + LOGGING -> confirm the newest file in setup/keylogger/Windows/logs/ is growing
@@ -137,16 +140,16 @@ It writes `logs\YYYY-MM-DD__HH-MM-SS.log`, which the commit agent reads into the
 ## Where the 20+ commits come from
 
 The workflow makes **2 commits per checkpoint** (change + `docs(changelog)`), so the plan has
-exactly 10 checkpoints:
+10 checkpoints (20 commits when every checkpoint produces a commit):
 
 | Checkpoint | Commits |
 |---|---|
-| Step 1 — audit | 2 |
+| Step 1 — audit (only if a baseline commit is approved) | 0 or 2 |
 | Step 2 — implementation plan | 2 |
 | Step 3 — structure + first push | 2 |
 | M1 … M6 (6 milestones) | 12 |
 | Step 5 — final | 2 |
-| **Total** | **20** |
+| **Total** | **20 (18 if no Step 1 baseline commit)** |
 
 Six milestones also produce the six development screenshots in `assets/screenshots/`.
 

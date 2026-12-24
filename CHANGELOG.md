@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [b73bf24] - 2026-12-24 12:51:44 IST
+
+- **Progression**: `0bc95d4` --> `b73bf24`
+- **Old Commit Hash**: `0bc95d4`
+- **New Commit Hash**: `b73bf24`
+- **Timestamp (IST)**: `2026-12-24 12:51:44 IST`
+- **Commit Message**: `docs(template): correct branch, checkpoint, and keylogger instructions in PROMPT.md`
+
+### Progression Summary
+Corrected PROMPT.md to push the current `main` branch instead of `master` in Step 3.
+Changed Step 1 to "propose a baseline commit" and made its two commits conditional in the commit-count table.
+Added a PowerShell `-ExecutionPolicy Bypass` fallback and clarified that `NOT BUILT` means `klog.exe` is missing (not `klog_main.exe`).
+
+### Keylogger Report
+No keylogger log was recorded for this session: the newest file `2026-12-24__12-03-10.log` is 0 bytes and `check.ps1` reports `BUILT no`, `RUNNING no`, `LOGGING no`.
+The only non-empty log, `2026-12-24__11-03-15.log`, captures earlier prompt drafting rather than these PROMPT.md corrections.
+No keystroke comparison is claimed for commit `b73bf24`; the edits were made directly in this agent session.
+
+---
+
 ## [a2b4a70] - 2026-12-10 23:51:22 IST
 
 - **Progression**: `a46535e` --> `57bde24` --> `a2b4a70`
